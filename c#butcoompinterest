@@ -1,0 +1,30 @@
+// Compound interest program
+
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("Enter Your Balance: ");
+        double balance = Convert.ToDouble(Console.ReadLine());
+        
+        Console.WriteLine("Enter Your APR: ");
+        double interest = Convert.ToDouble(Console.ReadLine());
+        
+        Console.WriteLine("Enter Your Goal: ");
+        double Goal = Convert.ToDouble(Console.ReadLine());
+        
+        double cbal = 0;
+        
+        for (int i = 0; cbal < Goal; i++)
+        //for (int i = 0; i != 10000000000; i++) // Infinite Money Glitch Working 2027 (leave //'d')
+        {
+            double comp = Math.Pow(interest, i);
+            cbal = Math.Round(balance * comp);
+            Console.WriteLine("Year: " + i + " Your Current balance is: " + cbal);
+            
+        }
+    }
+
+}

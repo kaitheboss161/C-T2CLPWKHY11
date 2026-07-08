@@ -1,0 +1,56 @@
+using System;
+
+class Program
+{
+    static string[] elements = {
+        "H","HE","LI","BE","B","C","N","O","F","NE",
+        "NA","MG","AL","SI","P","S","CL","AR","K","CA",
+        "SC","TI","V","CR","MN","FE","CO","NI","CU","ZN",
+        "GA","GE","AS","SE","BR","KR","RB","SR","Y","ZR",
+        "NB","MO","TC","RU","RH","PD","AG","CD","IN","SN",
+        "SB","TE","I","XE","CS","BA","LA","CE","PR","ND",
+        "PM","SM","EU","GD","TB","DY","HO","ER","TM","YB",
+        "LU","HF","TA","W","RE","OS","IR","PT","AU","HG",
+        "TI","PB","BI","PO","AT","RN","FR","RA","AC","TH",
+        "PA","U","NP","PU","AM","CM","BK","CF","ES","FM",
+        "MD","NO","LR","RF","DB","SG","BH","HS","MT","DS",
+        "RG","CN","NH","FI","MC","LV","TS","OG"
+    };
+    
+    static string[] names = {
+        "Hydrogen","Helium","Lithium","Beryllium","Boron","Carbon","Nitrogen","Oxygen","Fluorine","Neon",
+        "Sodium","Magnesium","Aluminum","Silicon","Phosphorus","Sulfur","Chlorine","Argon","Potassium","Calcium",
+        "Scandium","Titanium","Vanadium","Chromium","Manganese","Iron","Cobalt","Nickel","Copper","Zinc",
+        "Gallium","Germanium","Arsenic","Selenium","Bromine","Krypton","Rubidium","Strontium","Yttrium","Zirconium",
+        "Niobium","Molybdenum","Technetium","Ruthenium","Rhodium","Palladium","Silver","Cadmium","Indium","Tin",
+        "Antimony","Tellurium","Iodine","Xenon","Cesium","Barium","Lanthanum","Cerium","Praseodymium","Neodymium",
+        "Promethium","Samarium","Europium","Gadolinium","Terbium","Dysprosium","Holmium","Erbium","Thulium","Ytterbium",
+        "Lutetium","Hafnium","Tantalum","Tungsten","Rhenium","Osmium","Iridium","Platinum","Gold","Mercury",
+        "Titanium","Lead","Bismuth","Polonium","Astatine","Radon","Francium","Radium","Actinium","Thorium",
+        "Protactinium","Uranium","Neptunium","Plutonium","Americium","Curium","Berkelium","Californium","Einsteinium","Fermium",
+        "Mendelevium","Nobelium","Lawrencium","Rutherfordium","Dubnium","Seaborgium","Bohrium","Hassium","Meitnerium","Darmstadtium",
+        "Roentgenium","Copernicium","Nihonium","Flerovium","Moscovium","Livermorium","Tennessine","Oganesson"
+    };
+    
+
+    static void Main()
+    {
+        string input = GetInput();
+        Console.WriteLine("You entered: " + input);
+        for (int i = 0; i < elements.Length; i++) 
+        {
+            if(input == elements[i])
+            {
+            Console.WriteLine(elements[i]);
+            Console.WriteLine(names[i]);
+            Console.WriteLine("Elemental Number " + i + 1);
+            };
+        }
+    }
+
+    static string GetInput()
+    {
+        Console.WriteLine("Input Ur Element Symbol!!");
+        return Console.ReadLine().ToUpper();
+    }
+}
