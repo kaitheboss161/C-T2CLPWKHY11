@@ -7,7 +7,7 @@ class Program // Define Class
     static bool Continue = true; // Boolean to keep the program running, set to false to exit the program
     static string Path = "PC|A|USER1"; // Path of the current directory, used for the command prompt, Currently cosmetic only, but will be used for file management in the future
     static string ExtraContent1 = ""; // Extra content for commands, used for commands that require additional input, such as PRINT and RUN
-    static List<string> Files = new List<string> {"DEBUG.EXE ","COMMUNIST MANIFESTO ","DND.EXE "}; // List of "Files"
+    static List<string> Files = new List<string> {"DEBUG.EXE ","TWEET.EXE ","COMMUNIST MANIFESTO ","DND.EXE "}; // List of "Files"
     static string[] Cmds = { // List of commands, used for the command prompt
 "HELP", // 0
 "PRINT", // 1
@@ -277,6 +277,22 @@ static string[] HelpContext = // Context for the help command, to be displayed w
         
         if (ExtraContent1 == "COMMUNIST MANIFESTO " && Files.Contains("COMMUNIST MANIFESTO ")){ // Text File
             Console.WriteLine("The Industrial Revolution and its consequences have been a disaster for the human race They have greatly increased the (Strings longer than this break the code)");
+        }
+        if (ExtraContent1 == "TWEET.EXE " && Files.Contains("TWEET.EXE ")){ // Twitter Program
+            Console.WriteLine("Welcome To TWEET, Please Enter What your garbage opinion of the day is:");
+            string r1 = Console.ReadLine();
+             int thing1 = 120;
+             int thing2 = 240;
+             int thing3 = 360;
+             int thing4 = 480;
+            string r2 = r1.Substring(0, thing1); 
+            Console.WriteLine("Your Tweet Is: " + r2);
+            if (r1.Length < thing1){Console.WriteLine(r1);}
+            if (r1.Length > thing1){Console.WriteLine(r1.Substring(120, thing2));}
+            // if (r1.Length > thing2){Console.WriteLine(r1.Substring(240, thing3));}
+            // if (r1.Length > thing3){Console.WriteLine(r1.Substring(360, thing4));}
+
+
         }
         else {
             Console.WriteLine("File Not Found Or Is Not An Executable."); // Run if no file found / file is not executable via the implementation of the run command
