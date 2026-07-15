@@ -7,7 +7,9 @@ class Program // Define Class
     static bool Continue = true; // Boolean to keep the program running, set to false to exit the program
     static string Path = "PC|A|USER1"; // Path of the current directory, used for the command prompt, Currently cosmetic only, but will be used for file management in the future
     static string ExtraContent1 = ""; // Extra content for commands, used for commands that require additional input, such as PRINT and RUN
-    static List<string> Files = new List<string> {"DEBUG.EXE ","TWEET.EXE ","COMMUNIST MANIFESTO ","DND.EXE "}; // List of "Files"
+    static List<string> Files = new List<string> {"DEBUG.EXE ","TWEET.EXE ","COMMUNIST MANIFESTO ","DND.EXE ","SKILLCHECK.EXE ","COMPOUNDINTEREST.EXE", "YBOX.EXE "}; // List of "Files"
+    static List<string> YboxNames = new List<string> {"TestUser"}; // List of "Ybox" names, used for the Ybox program, currently unused   
+    static List<string> YboxPasswords = new List<string> {"TestPassword"}; // List of "Ybox" Passwords, used for the Ybox program, currently unused   
     static string[] Cmds = { // List of commands, used for the command prompt
 "HELP", // 0
 "PRINT", // 1
@@ -162,7 +164,27 @@ static string[] HelpContext = // Context for the help command, to be displayed w
             Console.WriteLine("File Not Found.");
         }
     }
-
+    static void TweetReplies() // Displays a random tweet reply, used for testing and debugging
+    {
+        Random rng = new Random();
+        int dice = rng.Next(1, 7);
+        string speech = "";
+        if(dice == 1){speech = "Based Opinion, 10/10";}
+        if(dice == 2){speech = "BOOOO, THIS IS MISANDRY, CANCEL HIM!!";}
+        if(dice == 3){speech = "ELON MUSK WOULD AGREE!";}
+        if(dice == 4){speech = "ISRAELI MOSSAD OPERATIVE!!!";}
+        if(dice == 5){speech = "First!";}
+        if(dice == 6){speech = "I approve this message.";}
+        int dice2 = rng.Next(1, 7);
+        string User = "";
+        if(dice2 == 1){User = "@ElonMusk: ";}
+        if(dice2 == 2){User = "@BillGates: ";}
+        if(dice2 == 3){User = "@JeffBezos: ";}  
+        if(dice2 == 4){User = "@BarackObama: ";}
+        if(dice2 == 5){User = "@DonaldTrump: ";}
+        if(dice2 == 6){User = "@NigelFarage: ";}
+        Console.WriteLine(User + speech);
+    }
     static void RUN(string ExtraContent1, List<string> Files) // Runs the file if it is an executable, if it exists
     {
         Console.WriteLine("Running: " + ExtraContent1 + "...");
@@ -280,24 +302,153 @@ static string[] HelpContext = // Context for the help command, to be displayed w
         }
         if (ExtraContent1 == "TWEET.EXE " && Files.Contains("TWEET.EXE ")){ // Twitter Program
             Console.WriteLine("Welcome To TWEET, Please Enter What your garbage opinion of the day is:");
-            string r1 = Console.ReadLine();
-             int thing1 = 120;
-             int thing2 = 240;
-             int thing3 = 360;
-             int thing4 = 480;
-            string r2 = r1.Substring(0, thing1); 
-            Console.WriteLine("Your Tweet Is: " + r2);
-            if (r1.Length < thing1){Console.WriteLine(r1);}
-            if (r1.Length > thing1){Console.WriteLine(r1.Substring(120, thing2));}
-            // if (r1.Length > thing2){Console.WriteLine(r1.Substring(240, thing3));}
-            // if (r1.Length > thing3){Console.WriteLine(r1.Substring(360, thing4));}
-
+            string r1 = Console.ReadLine() ?? string.Empty;
+            int backup = r1.Length;
+            int thing1 = 120;
+            Console.WriteLine("Your Tweet Is: ");
+            if (backup <= thing1)
+            {
+                Console.WriteLine(r1);
+            }
+            else
+            {
+                Console.WriteLine(r1.Substring(thing1));
+                Console.WriteLine("Your Tweet Was Too Long, It Has Been Truncated To 120 Characters.");
+            }
+            Console.WriteLine("Waiting For Replies...");
+            Thread.Sleep(5000);
+            TweetReplies();
+            Thread.Sleep(2500);
+            TweetReplies();
 
         }
-        else {
+        if (ExtraContent1 == "SKILLCHECK.EXE " && Files.Contains("SKILLCHECK.EXE ")){ // Skill Check Program
+            Random rng = new Random();
+            Console.WriteLine("Welcome to the Skill Check Program ^w^");
+            Console.WriteLine("Enter Your Skill Level: ");
+            double skill = Convert.ToDouble(Console.ReadLine());
+            double modifier = EvokeModifier(skill);
+            Console.WriteLine("Enter The Roll required to Pass this check: ");
+            double dm_value = Convert.ToDouble(Console.ReadLine());
+            check_skill(skill, modifier, dm_value, rng);
+        }
+        if (ExtraContent1 == "COMPOUNDINTEREST.EXE " && Files.Contains("COMPOUNDINTEREST.EXE ")){ // Compound Interest Program
+            CompoundInterest();
+        }
+        if (ExtraContent1 == "YBOX.EXE " && Files.Contains("YBOX.EXE ")){ // Ybox Program
+            Ybox(ExtraContent1, YboxNames, YboxPasswords);
+        }
+        if (!Files.Contains(ExtraContent1)){{
             Console.WriteLine("File Not Found Or Is Not An Executable."); // Run if no file found / file is not executable via the implementation of the run command
         }
     }
 
+    	static double EvokeModifier(double skill)
+	{
+	    if(skill < 2){return -5;}
+	    if(skill < 4){return -4;}
+	    if(skill < 6){return -3;}
+	    if(skill < 8){return -2;}
+	    if(skill < 10){return -1;}
+	    if(skill < 12){return 0;}
+	    if(skill < 14){return 1;}
+	    if(skill < 16){return 2;}
+	    if(skill < 18){return 3;}
+	    if(skill < 20){return 4;}
+	    else{return 5;}
+	}
+	
+	static void check_skill(double skill, double modifier, double dm_value, Random rng)
+    {
+    double dice = Convert.ToDouble(rng.Next(1, 20));
+    double number = modifier + dice;
+    if(dice == 20){Console.WriteLine("Natural 20, Critical Success");}
+    if(dice == 1){Console.WriteLine("Natural 1, Critical Failure");}
+    if(number < dm_value){Console.WriteLine("Failed With: " + number);}
+    if(number > dm_value){Console.WriteLine("Succeeded With: " + number);}
+    if(number == dm_value){Console.WriteLine("Inconclusive Result with: " + number);}
+    }
+        static void CompoundInterest()
+    {
+        Console.WriteLine("Enter Your Balance: ");
+        double balance = Convert.ToDouble(Console.ReadLine());
+        
+        Console.WriteLine("Enter Your APR (e.g., 1.05 for 5%): ");
+        double interest = Convert.ToDouble(Console.ReadLine());
+        
+        Console.WriteLine("Enter Your Goal: ");
+        double Goal = Convert.ToDouble(Console.ReadLine());
+        
+        double cbal = 0;
+        
+        for (int i = 0; cbal < Goal; i++)
+        //for (int i = 0; i != 10000000000; i++) // Infinite Money Glitch Working 2027 (leave //'d')
+        {
+            double comp = Math.Pow(interest, i);
+            cbal = Math.Round(balance * comp);
+            Console.WriteLine("Year: " + i + " Your Current balance is: " + cbal);
+            
+        }
+    }
+        static void Ybox(string ExtraContent1, List<string> YboxNames, List<string> YboxPasswords) // Ybox Program, currently unused
+        {
+            bool exitnow = false;
+            while (!exitnow)
+            {
+                Console.WriteLine("Welcome to Ybox, Please Enter Your Action: ");
+                Console.WriteLine("1. Login");
+                Console.WriteLine("2. Register");
+                Console.WriteLine("3. Exit");
+                string response = Console.ReadLine();
+                bool loggedin = false;
 
+                if (response == "1")
+            {
+                Console.WriteLine("Enter Your Username: ");
+                string username = Console.ReadLine();
+                Console.WriteLine("Enter Your Password: ");
+                string password = Console.ReadLine();
+                for (int i = 0; i < YboxNames.Count; i++)
+                {
+                    if(YboxNames[i] == username && YboxPasswords[i] == password)
+                    {
+                        Console.WriteLine("Login Successful!");
+                        loggedin = true;
+                        Console.WriteLine("Welcome to Ybox, " + username + "!");
+                    }
+                }
+                if (loggedin == false)
+                {
+                    Console.WriteLine("Login Failed!");
+                }
+            }
+            if (response == "2")
+            {   
+                Console.WriteLine("Enter Your Desired Username: ");
+                string username = Console.ReadLine(); 
+                if (YboxNames.Contains(username))
+                {
+                    Console.WriteLine("Username Already Taken!");
+                    exitnow = true;
+                }
+                    else
+                    {
+                          Console.WriteLine("Enter Your Desired Password: ");
+                        string password = Console.ReadLine();
+                         YboxNames.Add(username);
+                        YboxPasswords.Add(password);
+                          Console.WriteLine("Registration Successful!");
+                    }
+            }
+            if (response == "3")
+            {
+                Console.WriteLine("Exiting Ybox...");
+                exitnow = true;
+            }
+            }
+
+
+        }
+
+}
 }
